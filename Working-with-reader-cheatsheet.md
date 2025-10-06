@@ -2,35 +2,28 @@
 
 **# Enable environment**
 
+cd <chess_board_project_path>
 activate_zephyr
-export BOARD_ROOT=$PWD
 
 **# How to compile**
-
-#INIT ENV export ZEPHYR_BASE=~/zephyrproject/zephyr source ~/zephyrproject/.venv/bin/activate
-
-
 
 west build -p auto -b chessboard_l431_v1
 
 west build -p always -b chessboard_l431_v1
 
+Old unsuported boards:
 
+_west build -p always -b arduino_uno_r4_wifi_
 
+_west build -p always -b nucleo_g474re west build -p auto -b nucleo_g474re_
 
-west build -p always -b arduino_uno_r4_wifi
+_west build -p always -b nucleo_g474re -t dt_
 
-west build -p always -b nucleo_g474re west build -p auto -b nucleo_g474re
+**# Try new configs with menuconfig**
 
-west build -p always -b nucleo_g474re -t dt
+west build -b chessboard_l431_v1-t menuconfig
 
-#CONFIG
-
-west build -b arduino_uno_r4_wifi -t menuconfig
-
-#UTILS west boards
-
-#UPGRADING
+**# UPGRADING Zephyr distribution**
 
 cd $ZEPHYR_BASE git pull west update west packages pip --install
 
